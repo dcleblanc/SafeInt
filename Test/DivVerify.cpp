@@ -939,7 +939,7 @@ void DivVerify()
    DivVerifyInt64Int64_2();
    DivVerifyInt64Int32();
    DivVerifyInt64Int32_2();
-   // 16 and 8-bit cases do not go down 
+   // 16 and 8-bit cases do not go down
    // any individual paths
 
    // int64, unsigned

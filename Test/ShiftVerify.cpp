@@ -566,6 +566,9 @@ void ShiftVerify()
     SweepShift<std::int32_t,  std::int8_t>("int32/int8");
     SweepShift<std::uint32_t, std::uint64_t>("uint32/uint64");
     SweepShift<std::uint32_t, std::int8_t>("uint32/int8");
+    // uint32/int: separate instantiation from uint32/int8; covers the
+    // return-false path in ShiftHelper<uint32,int,false> when bits < 0.
+    SweepShift<std::uint32_t, int>("uint32/int");
 
     if (g_errors == 0)
         std::cout << "  All shift checks passed." << std::endl;

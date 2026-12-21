@@ -778,6 +778,9 @@ static const TestCase< std::uint64_t, std::int16_t, OpType::Div > uint64_int16[]
    { 0x7fffffffffffffff,    -1, false },
    { 0x8000000000000000,    -1, false },
    { 0xffffffffffffffff,    -1, false },
+   // Abs(divisor) > dividend: result is 0, no error (DivisionState_UnsignedSigned line 3482)
+   { 1,                     -100, true },
+   { 1,                     -32767, true },
 };
 
 template<> TestVector< std::uint64_t, std::int16_t, OpType::Div >::TestVector() : current(0)
@@ -908,6 +911,9 @@ static const TestCase< std::uint64_t, std::int8_t, OpType::Div > uint64_int8[] =
    { 0x7fffffffffffffff,    -1, false },
    { 0x8000000000000000,    -1, false },
    { 0xffffffffffffffff,    -1, false },
+   // Abs(divisor) > dividend: result is 0, no error (DivisionState_UnsignedSigned line 3482)
+   { 1,                     -50, true },
+   { 1,                     -127, true },
 };
 
 template<> TestVector< std::uint64_t, std::int8_t, OpType::Div >::TestVector() : current(0)
