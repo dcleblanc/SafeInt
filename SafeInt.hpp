@@ -3605,7 +3605,10 @@ public:
             result = div_signed_uint64 < T, U, sizeof(T) < sizeof(std::int64_t) > ::divide(t, u);
         }
         else // Corner case
-        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_min<T>() )
+        // DivisionMethod only gets here when T is signed, so max + 1 is the magnitude of
+        // min int. The cast is applied first, so the addition is unsigned and cannot overflow.
+        // Casting min int directly would sign extend it when T is smaller than 64 bits.
+        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_max<T>() + 1 )
         {
             // Min int divided by it's own magnitude is -1
             result = -1;
@@ -3638,7 +3641,10 @@ public:
             result = div_signed_uint64 < T, U, sizeof(T) < sizeof(std::int64_t) > ::divide(t, u);
         }
         else // Corner case
-        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_min<T>() )
+        // DivisionMethod only gets here when T is signed, so max + 1 is the magnitude of
+        // min int. The cast is applied first, so the addition is unsigned and cannot overflow.
+        // Casting min int directly would sign extend it when T is smaller than 64 bits.
+        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_max<T>() + 1 )
         {
             // Min int divided by it's own magnitude is -1
             result = -1;
