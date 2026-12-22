@@ -6784,11 +6784,13 @@ public:
         // Perform the addition in unsigned for signed T to avoid the
         // signed-overflow UB on (m_int + AlignValue) near max(T).  The
         // post-check below will still detect the wrap.
-        m_int = align_addmask< T, std::numeric_limits< T >::is_signed >::value( m_int, AlignValue );
+        // Don't write to m_int until we know it won't throw.
+        const T aligned = align_addmask< T, std::numeric_limits< T >::is_signed >::value( m_int, AlignValue );
 
-        if( m_int <= 0 )
+        if( aligned <= 0 )
             E::SafeIntOnOverflow();
 
+        m_int = aligned;
         return *this;
     }
 

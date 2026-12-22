@@ -47,9 +47,9 @@ static void check(T lhs, T expect_value, bool expect_throw, const char* label)
 {
     bool threw = false;
     T got = 0;
+    SafeInt<T> a = lhs;
     try
     {
-        SafeInt<T> a = lhs;
         a.template Align<(typename SafeInt<T>::alignBits)Bits>();
         got = (T)a;
     }
@@ -68,6 +68,14 @@ static void check(T lhs, T expect_value, bool expect_throw, const char* label)
     {
         std::cerr << "AlignVerify FAIL [" << label << "] threw=" << threw
                   << " expected_throw=" << expect_throw << std::endl;
+        ++g_errors;
+        return;
+    }
+    // If it threw, the original value must be left alone
+    if (threw && *a.data_ptr() != lhs)
+    {
+        std::cerr << "AlignVerify FAIL [" << label << "] value changed after throw, got="
+                  << to_hex(*a.data_ptr()) << " expected=" << to_hex(lhs) << std::endl;
         ++g_errors;
         return;
     }
@@ -167,7 +175,7 @@ void AlignVerify()
     if (g_errors == 0)
         std::cout << "  All align checks passed." << std::endl;
     else
-        std::cerr << "  " << g_errors << " align check(s) failed." << std::endl;
+        std::cerr << "  Error: " << g_errors << " align check(s) failed." << std::endl;
 }
 
 } // namespace align_verify
