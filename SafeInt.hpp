@@ -3,13 +3,12 @@
 
 /*-----------------------------------------------------------------------------------------------------------
 SafeInt.hpp
-Version 3.0.29p
+Version 3.0.30p
 
 This header implements an integer handling class designed to catch
 unsafe integer operations
 
 This header compiles properly at Wall on Visual Studio, -Wall on gcc, and -Weverything on clang.
-Tested most recently on clang 3.8.0, gcc 7.3.1, and both Visual Studio 2015 and 2017.
 
 Please read helpfile.md before using the class.
 ---------------------------------------------------------------*/
@@ -331,6 +330,9 @@ static_assert( -1 == static_cast<int>(0xffffffff), "Two's complement signed numb
 // For current documentation, see helpfile.md
 
 /*  Revision history:
+*
+*  This list is no longer updated, and is kept for historical interest only.
+*  For recent changes, see https://github.com/dcleblanc/SafeInt
 *
 *  Oct 12, 2003 - Created
 *  Author - David LeBlanc - dleblanc@microsoft.com (no longer valid)
