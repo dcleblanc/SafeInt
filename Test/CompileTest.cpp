@@ -15,10 +15,19 @@
 
 void ConstExpr();
 
+// Test initialization from an enum. Scoped enums need C++11 or later
+#if SAFEINT_CPLUSPLUS_STD >= SAFEINT_CPLUSPLUS_11
 enum class Foo
 {
 	Foo1 = 0,
 	Foo2
+};
+#endif
+
+enum Bar
+{
+	Bar1 = 0,
+	Bar2
 };
 
 template <typename T, typename U>
@@ -193,7 +202,10 @@ void CompileType()
 {
 	// Test constructors
 	SafeInt<T> s;
+#if SAFEINT_CPLUSPLUS_STD >= SAFEINT_CPLUSPLUS_11
 	SafeInt<T> i(Foo::Foo1);
+#endif
+	SafeInt<T> i2(Bar1);
 	T t = 0;
 	SafeInt<T> st(t);
 	SafeInt<T> sb(false);
