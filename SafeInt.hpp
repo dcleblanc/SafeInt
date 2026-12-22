@@ -268,14 +268,20 @@ We can check for these with:
 
 #if defined __SIZEOF_INT128__ && __SIZEOF_INT128__ == 16
 #define SAFEINT_HAS_INT128 1
-__extension__ typedef          __int128 safeint_int128_t;
-__extension__ typedef unsigned __int128 safeint_uint128_t;
 #else
 #define SAFEINT_HAS_INT128 0
 #endif
 
 #endif
 
+#if SAFEINT_HAS_INT128
+__extension__ typedef          __int128 safeint_int128_t;
+__extension__ typedef unsigned __int128 safeint_uint128_t;
+#endif
+
+// By design, int128 takes priority over intrinsics because it has better perf.
+// This applies even if SAFEINT_USE_INTRINSICS was set to 1. To test or force
+// intrinsics where int128 is available, also define SAFEINT_HAS_INT128 as 0.
 #if SAFEINT_HAS_INT128 
 #define SAFEINT_USE_INTRINSICS 0
 #endif
