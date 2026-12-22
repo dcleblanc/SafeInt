@@ -911,6 +911,59 @@ void DivVerifyInt32Int64_2()
    }
 }
 
+template <typename T, typename U>
+void DivVerifyBase(const char* types)
+{
+    TestVector< T, U, OpType::Div > tests;
+    TestCase< T, U, OpType::Div > test = tests.GetNext();
+
+    while (!tests.Done())
+    {
+      T ret;
+      if( SafeDivide(test.x, test.y, ret) != test.fExpected )
+      {
+         err_msg( std::string("Error in case ") + types + ": ", test.x, test.y, test.fExpected );
+      }
+
+      // Now test throwing version
+      bool fSuccess = true;
+      try
+      {
+         SafeInt<T> si(test.x);
+         si /= test.y;
+      }
+      catch(...)
+      {
+         fSuccess = false;
+      }
+
+      if( fSuccess != test.fExpected )
+      {
+         err_msg( std::string("Error in case ") + types + " throw (1): ", test.x, test.y, test.fExpected );
+      }
+
+      // Also need to test the version that assigns back out
+      // to a plain int, as it has different logic
+      fSuccess = true;
+      try
+      {
+         T x(test.x);
+         x /= SafeInt<U>(test.y);
+      }
+      catch(...)
+      {
+         fSuccess = false;
+      }
+
+      if( fSuccess != test.fExpected )
+      {
+         err_msg( std::string("Error in case ") + types + " throw (2): ", test.x, test.y, test.fExpected );
+      }
+
+      test = tests.GetNext();
+   }
+}
+
 // Signed / uint64 always succeeds unless the divisor is 0, so a pass/fail check
 // cannot catch a wrong answer. These tables also have the expected result.
 // Key case: min int divided by its own magnitude is -1. For anything smaller than
@@ -1127,6 +1180,16 @@ void DivVerify()
 
    // int32 lhs / SafeInt<int64> rhs - DivisionCornerCaseHelper2
    DivVerifyInt32Int64_2();
+
+   // uint32 and int32, all 32 and 64-bit cases
+   DivVerifyBase< std::uint32_t, std::uint64_t >("uint32_uint64");
+   DivVerifyBase< std::uint32_t, std::uint32_t >("uint32_uint32");
+   DivVerifyBase< std::uint32_t, std::int64_t >("uint32_int64");
+   DivVerifyBase< std::uint32_t, std::int32_t >("uint32_int32");
+   DivVerifyBase< std::int32_t, std::uint64_t >("int32_uint64");
+   DivVerifyBase< std::int32_t, std::uint32_t >("int32_uint32");
+   DivVerifyBase< std::int32_t, std::int64_t >("int32_int64");
+   DivVerifyBase< std::int32_t, std::int32_t >("int32_int32");
 
    // signed, uint64, with result values
    DivVerifySignedUint64Values("int8_uint64", int8_uint64_values);

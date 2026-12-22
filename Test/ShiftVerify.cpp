@@ -573,7 +573,7 @@ void ShiftVerify()
     if (g_errors == 0)
         std::cout << "  All shift checks passed." << std::endl;
     else
-        std::cerr << "  " << g_errors << " shift check(s) failed." << std::endl;
+        std::cerr << "  Error: " << g_errors << " shift check(s) failed." << std::endl;
 }
 
 } // namespace shift_verify

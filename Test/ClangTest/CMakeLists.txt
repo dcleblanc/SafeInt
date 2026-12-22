@@ -61,7 +61,7 @@ else()
         ../../SafeInt.hpp
     )
 
-    target_compile_options(SafeIntTest_clang PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
     target_compile_definitions(SafeIntTest_clang PRIVATE SAFEINT_TEST_ALIGN)
 
     # Forces use of the older, less efficient code that can't use either int128 or intrinsics
@@ -84,7 +84,7 @@ else()
 )
 
     target_compile_definitions(SafeIntTest_clang_NoIntrinsic PUBLIC "SAFEINT_USE_INTRINSICS=0" "SAFEINT_HAS_INT128=0")
-    target_compile_options(SafeIntTest_clang_NoIntrinsic PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang_NoIntrinsic PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
 
     # Forces use of either intrinsics or the older code
     add_executable(SafeIntTest_clang_NoInt128
@@ -106,7 +106,7 @@ else()
 )
 
     target_compile_definitions(SafeIntTest_clang_NoInt128 PUBLIC "SAFEINT_HAS_INT128=0")
-    target_compile_options(SafeIntTest_clang_NoInt128 PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang_NoInt128 PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
 
     # compilation tests, these are good if they just build
     add_executable(CompileTest_clang
