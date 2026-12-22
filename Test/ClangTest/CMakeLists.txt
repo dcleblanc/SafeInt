@@ -25,6 +25,15 @@ else()
 
     set(CMAKE_CXX_COMPILER ${CLANG_PLUS_PLUS})
 
+    # The C library tests have .c files, which need the matching C compiler.
+    # Otherwise, they are built with the system default (cc), which may be a
+    # different compiler that doesn't accept the options used here.
+    find_program(CLANG_C "clang")
+
+    if(CLANG_C)
+        set(CMAKE_C_COMPILER ${CLANG_C})
+    endif()
+
     # the standard level is already at C++11, which is what we need for runtime tests
     add_compile_options(-O3 -ftrapv)
 
