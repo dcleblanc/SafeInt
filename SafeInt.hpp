@@ -1931,7 +1931,7 @@ public:
     template < typename E >
     SAFEINT_CONSTEXPR14 static void MultiplyThrow( const T& t, const U& u, T& ret ) SAFEINT_CPP_THROW
     {
-        unsigned int tmp = (unsigned int)( t * u );
+        unsigned int tmp = (unsigned int)t * (unsigned int)u;
 
         if( tmp > safeint_internal::safeint_max<T>() )
             E::SafeIntOnOverflow();
