@@ -21,9 +21,9 @@ void SubVerifyBase(const char* types)
 
         // Now test throwing version
         bool fSuccess = true;
+        SafeInt<T> si(test.x);
         try
         {
-            SafeInt<T> si(test.x);
             si -= test.y;
         }
         catch (...)
@@ -34,6 +34,13 @@ void SubVerifyBase(const char* types)
         if (fSuccess != test.fExpected)
         {
             std::string msg = std::string("Error in case ") + types + " throw (1): ";
+            err_msg(msg.c_str(), test.x, test.y, test.fExpected);
+        }
+
+        // If it threw, the original value must be left alone
+        if (!fSuccess && *si.data_ptr() != test.x)
+        {
+            std::string msg = std::string("Error in case ") + types + " value changed after throw: ";
             err_msg(msg.c_str(), test.x, test.y, test.fExpected);
         }
 
@@ -57,6 +64,64 @@ void SubVerifyBase(const char* types)
         }
 
         test = tests.GetNext();
+    }
+}
+
+// Exercises SubtractionState_UintInt642: unsigned 32-bit or smaller - SafeInt<int64_t>.
+// Key case: negating INT64_MIN is undefined behavior, so it has to be done as unsigned.
+struct SubValue
+{
+    std::uint32_t x;
+    std::int64_t y;
+    bool fExpected;
+    std::int64_t result;
+};
+
+static const SubValue uint32_int64_2_values[] =
+{
+    { 0,          0,                                 true,  0 },
+    { 1,          0,                                 true,  1 },
+    { 0xffffffff, 0,                                 true,  0xffffffff },
+    { 0,          1,                                 true,  -1 },
+    { 0xffffffff, 1,                                 true,  0xfffffffe },
+    { 0,          (std::int64_t)0x7fffffffffffffff, true,  (std::int64_t)0x8000000000000001 },
+    { 1,          (std::int64_t)0x7fffffffffffffff, true,  (std::int64_t)0x8000000000000002 },
+    { 0xffffffff, (std::int64_t)0x7fffffffffffffff, true,  (std::int64_t)0x8000000100000000 },
+
+    { 0,          -1,                                true,  1 },
+    { 0xffffffff, -1,                                true,  0x100000000 },
+    { 0,          (std::int64_t)0x8000000000000001, true,  (std::int64_t)0x7fffffffffffffff },
+    { 1,          (std::int64_t)0x8000000000000001, false, 0 },
+    { 1,          (std::int64_t)0x8000000000000002, true,  (std::int64_t)0x7fffffffffffffff },
+    { 0xffffffff, (std::int64_t)0x8000000100000000, true,  (std::int64_t)0x7fffffffffffffff },
+    { 0xffffffff, (std::int64_t)0x80000000ffffffff, false, 0 },
+
+    { 0,          (std::int64_t)0x8000000000000000, false, 0 },
+    { 1,          (std::int64_t)0x8000000000000000, false, 0 },
+    { 0xffffffff, (std::int64_t)0x8000000000000000, false, 0 },
+};
+
+void SubVerifyUint32Int64_2()
+{
+    for (size_t i = 0; i < COUNTOF(uint32_int64_2_values); ++i)
+    {
+        const SubValue& test = uint32_int64_2_values[i];
+
+        bool fSuccess = true;
+        std::int64_t ret = 0;
+        try
+        {
+            ret = test.x - SafeInt<std::int64_t>(test.y);
+        }
+        catch (...)
+        {
+            fSuccess = false;
+        }
+
+        if (fSuccess != test.fExpected || (fSuccess && ret != test.result))
+        {
+            err_msg("Error in case uint32_int64_2 throw: ", test.x, test.y, test.fExpected);
+        }
     }
 }
 
@@ -129,6 +194,9 @@ void SubVerify()
     SubVerifyBase< std::int8_t, std::int32_t >("int8_int32");
     SubVerifyBase< std::int8_t, std::int16_t >("int8_int16");
     SubVerifyBase< std::int8_t, std::int8_t >("int8_int8");
+
+    // uint32 lhs - SafeInt<int64> rhs
+    SubVerifyUint32Int64_2();
 }
 
 }

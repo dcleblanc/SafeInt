@@ -4771,12 +4771,16 @@ public:
         }
         else
         {
-            T tmp = lhs;
             // we're now effectively adding
-            result = lhs + AbsValueHelper< U, GetAbsMethod< U >::method >::Abs( rhs );
+            // operator -= passes the same variable as lhs and result,
+            // so don't write to result until we know it won't throw
+            T tmp = lhs + AbsValueHelper< U, GetAbsMethod< U >::method >::Abs( rhs );
 
-            if(result >= tmp)
+            if(tmp >= lhs)
+            {
+                result = tmp;
                 return;
+            }
         }
 
         E::SafeIntOnOverflow();
@@ -4949,7 +4953,7 @@ public:
         {
             // we effectively have an addition
             // which cannot overflow internally
-            std::uint64_t tmp = (std::uint64_t)lhs + (std::uint64_t)( -rhs );
+            std::uint64_t tmp = (std::uint64_t)lhs + ( ~(std::uint64_t)( rhs ) + 1 ); // negation safe
 
             if( tmp <= (std::uint64_t)safeint_internal::safeint_max<T>() )
             {
@@ -4975,7 +4979,7 @@ public:
         {
             // we effectively have an addition
             // which cannot overflow internally
-            std::uint64_t tmp = (std::uint64_t)lhs + (std::uint64_t)( -rhs );
+            std::uint64_t tmp = (std::uint64_t)lhs + ( ~(std::uint64_t)( rhs ) + 1 ); // negation safe
 
             if( tmp <= (std::uint64_t)safeint_internal::safeint_max<T>() )
             {
