@@ -3660,7 +3660,7 @@ static const TestCase< std::uint32_t, std::int64_t, OpType::Sub > uint32_int64[]
     { 0x80000000, (std::int64_t)0xffffffffffffffff, true},
     { 0x80000001, (std::int64_t)0xffffffffffffffff, true},
     { 0xfffffffe, (std::int64_t)0xffffffffffffffff, true},
-    { 0xffffffff, (std::int64_t)0xffffffffffffffff, true},
+    { 0xffffffff, (std::int64_t)0xffffffffffffffff, false},
 };
 
 template<> TestVector< std::uint32_t, std::int64_t, OpType::Sub >::TestVector() : current(0)

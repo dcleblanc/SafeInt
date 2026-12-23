@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(SafeInt_clang VERSION 3.0.26)
+project(SafeInt_clang VERSION 3.0.30)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
@@ -24,6 +24,15 @@ else()
     message(STATUS "clang++ available, configuring clang tests")
 
     set(CMAKE_CXX_COMPILER ${CLANG_PLUS_PLUS})
+
+    # The C library tests have .c files, which need the matching C compiler.
+    # Otherwise, they are built with the system default (cc), which may be a
+    # different compiler that doesn't accept the options used here.
+    find_program(CLANG_C "clang")
+
+    if(CLANG_C)
+        set(CMAKE_C_COMPILER ${CLANG_C})
+    endif()
 
     # the standard level is already at C++11, which is what we need for runtime tests
     add_compile_options(-O3 -ftrapv)
@@ -61,7 +70,7 @@ else()
         ../../SafeInt.hpp
     )
 
-    target_compile_options(SafeIntTest_clang PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
     target_compile_definitions(SafeIntTest_clang PRIVATE SAFEINT_TEST_ALIGN)
 
     # Forces use of the older, less efficient code that can't use either int128 or intrinsics
@@ -84,7 +93,7 @@ else()
 )
 
     target_compile_definitions(SafeIntTest_clang_NoIntrinsic PUBLIC "SAFEINT_USE_INTRINSICS=0" "SAFEINT_HAS_INT128=0")
-    target_compile_options(SafeIntTest_clang_NoIntrinsic PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang_NoIntrinsic PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
 
     # Forces use of either intrinsics or the older code
     add_executable(SafeIntTest_clang_NoInt128
@@ -106,7 +115,7 @@ else()
 )
 
     target_compile_definitions(SafeIntTest_clang_NoInt128 PUBLIC "SAFEINT_HAS_INT128=0")
-    target_compile_options(SafeIntTest_clang_NoInt128 PUBLIC -Werror -fsanitize-trap=undefined)
+    target_compile_options(SafeIntTest_clang_NoInt128 PUBLIC -Werror -fsanitize=undefined -fsanitize-trap=undefined)
 
     # compilation tests, these are good if they just build
     add_executable(CompileTest_clang

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(SafeInt VERSION 3.0.26)
+project(SafeInt VERSION 3.0.30)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
@@ -30,6 +30,16 @@ if(NOT GCC_PLUS_PLUS)
 else()
     message(STATUS "g++ available, configuring g++ tests")
     set(CMAKE_CXX_COMPILER ${GCC_PLUS_PLUS})
+
+    # The C library tests have .c files, which need the matching C compiler.
+    # Otherwise, they are built with the system default (cc), which may be a
+    # different compiler that doesn't accept the options used here.
+    find_program(GCC_C "gcc")
+
+    if(GCC_C)
+        set(CMAKE_C_COMPILER ${GCC_C})
+    endif()
+
     # the standard level is already at C++11, which is what we need for runtime tests
     add_compile_options(-O3 -ftrapv)
 

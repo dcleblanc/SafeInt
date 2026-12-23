@@ -52,14 +52,21 @@ template <typename T, typename U, int op>
 class TestVector
 {
 public:
-	TestVector() : test_cases(nullptr), count(0), current(0) {}
+	// Declared but not defined. Each table supplies its own constructor in a
+	// *TestCase.cpp file. A definition here can get inlined instead of the
+	// real one in optimized builds, which gives an empty table and no tests.
+	TestVector();
 
 	void Reset() { current = 0; }
-	bool Done() const { return current >= count; }
+	// GetNext has already moved past the test being checked, so
+	// current == count means the last test still needs to run
+	bool Done() const { return current > count; }
 
 	TestCase<T, U, op> GetNext()
 	{
-		const TestCase<T, U, op>* next = GetCase(current);
+		// The call made after the last test has nothing left to return,
+		// so repeat the last one. Done() will then end the loop.
+		const TestCase<T, U, op>* next = GetCase(current < count ? current : count - 1);
 		current++;
 		return *next;
 	}

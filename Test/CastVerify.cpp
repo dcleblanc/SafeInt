@@ -732,6 +732,53 @@ namespace cast_verify
 		}
 	}
 
+	// ---- Int-to-int cast overflow cases ----
+	// These exercise SafeCastHelper specialisations for negative or
+	// out-of-range integer sources that the float-cast tests don't reach.
+	static int g_intCastErrors = 0;
+
+	template <typename T, typename U>
+	static void CheckIntCast(const char* label, U u, bool expectAccept)
+	{
+		bool accepted = true;
+		try { T t; SafeCastHelper<T, U, GetCastMethod<T,U>::method>::
+			template CastThrow<safeint_exception_handlers::SafeIntExceptionHandler<SafeIntException>>(u, t); }
+		catch (SafeIntException&) { accepted = false; }
+		if (accepted != expectAccept)
+		{
+			std::cerr << "Error in int-to-int cast [" << label << "]: expected "
+			          << (expectAccept ? "accept" : "reject") << std::endl;
+			++g_intCastErrors;
+		}
+	}
+
+	void TestIntToInt()
+	{
+		// int32 -> uint32: negative value must throw (CastCheckLTZero, line 1412)
+		CheckIntCast<std::uint32_t, std::int32_t>("int32->uint32 -1",    -1, false);
+		CheckIntCast<std::uint32_t, std::int32_t>("int32->uint32 -100",  -100, false);
+		CheckIntCast<std::uint32_t, std::int32_t>("int32->uint32 1",     1, true);
+
+		// int32 -> uint64: negative value must throw (CastCheckLTZero, line 1412)
+		CheckIntCast<std::uint64_t, std::int32_t>("int32->uint64 -1",  -1, false);
+		CheckIntCast<std::uint64_t, std::int32_t>("int32->uint64 1",    1, true);
+
+		// int32 -> uint16: out-of-range must throw (CastCheckSafeIntMinMax, line 1459)
+		CheckIntCast<std::uint16_t, std::int32_t>("int32->uint16 -1",      -1, false);
+		CheckIntCast<std::uint16_t, std::int32_t>("int32->uint16 0x10000", 0x10000, false);
+		CheckIntCast<std::uint16_t, std::int32_t>("int32->uint16 100",     100, true);
+
+		// int32 -> int16: out-of-range must throw (CastCheckSafeIntMinMaxSigned, line 1483)
+		CheckIntCast<std::int16_t, std::int32_t>("int32->int16 -40000",  -40000, false);
+		CheckIntCast<std::int16_t, std::int32_t>("int32->int16 40000",    40000, false);
+		CheckIntCast<std::int16_t, std::int32_t>("int32->int16 100",      100, true);
+
+		if (g_intCastErrors == 0)
+			std::cout << "  All int-to-int cast checks passed." << std::endl;
+		else
+			std::cerr << "  " << g_intCastErrors << " int-to-int cast failure(s)." << std::endl;
+	}
+
 	void CastVerify()
 	{
 		std::cout << "Verifying Casting:" << std::endl;
@@ -739,5 +786,6 @@ namespace cast_verify
 		TestFloat();
 		TestFloatToIntMatrix();
 		TestIntToFloatMatrix();
+		TestIntToInt();
 	}
 }

@@ -3,13 +3,12 @@
 
 /*-----------------------------------------------------------------------------------------------------------
 SafeInt.hpp
-Version 3.0.29p
+Version 3.0.30p
 
 This header implements an integer handling class designed to catch
 unsafe integer operations
 
 This header compiles properly at Wall on Visual Studio, -Wall on gcc, and -Weverything on clang.
-Tested most recently on clang 3.8.0, gcc 7.3.1, and both Visual Studio 2015 and 2017.
 
 Please read helpfile.md before using the class.
 ---------------------------------------------------------------*/
@@ -268,14 +267,20 @@ We can check for these with:
 
 #if defined __SIZEOF_INT128__ && __SIZEOF_INT128__ == 16
 #define SAFEINT_HAS_INT128 1
-__extension__ typedef          __int128 safeint_int128_t;
-__extension__ typedef unsigned __int128 safeint_uint128_t;
 #else
 #define SAFEINT_HAS_INT128 0
 #endif
 
 #endif
 
+#if SAFEINT_HAS_INT128
+__extension__ typedef          __int128 safeint_int128_t;
+__extension__ typedef unsigned __int128 safeint_uint128_t;
+#endif
+
+// By design, int128 takes priority over intrinsics because it has better perf.
+// This applies even if SAFEINT_USE_INTRINSICS was set to 1. To test or force
+// intrinsics where int128 is available, also define SAFEINT_HAS_INT128 as 0.
 #if SAFEINT_HAS_INT128 
 #define SAFEINT_USE_INTRINSICS 0
 #endif
@@ -325,6 +330,9 @@ static_assert( -1 == static_cast<int>(0xffffffff), "Two's complement signed numb
 // For current documentation, see helpfile.md
 
 /*  Revision history:
+*
+*  This list is no longer updated, and is kept for historical interest only.
+*  For recent changes, see https://github.com/dcleblanc/SafeInt
 *
 *  Oct 12, 2003 - Created
 *  Author - David LeBlanc - dleblanc@microsoft.com (no longer valid)
@@ -1931,7 +1939,7 @@ public:
     template < typename E >
     SAFEINT_CONSTEXPR14 static void MultiplyThrow( const T& t, const U& u, T& ret ) SAFEINT_CPP_THROW
     {
-        unsigned int tmp = (unsigned int)( t * u );
+        unsigned int tmp = (unsigned int)t * (unsigned int)u;
 
         if( tmp > safeint_internal::safeint_max<T>() )
             E::SafeIntOnOverflow();
@@ -3605,7 +3613,10 @@ public:
             result = div_signed_uint64 < T, U, sizeof(T) < sizeof(std::int64_t) > ::divide(t, u);
         }
         else // Corner case
-        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_min<T>() )
+        // DivisionMethod only gets here when T is signed, so max + 1 is the magnitude of
+        // min int. The cast is applied first, so the addition is unsigned and cannot overflow.
+        // Casting min int directly would sign extend it when T is smaller than 64 bits.
+        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_max<T>() + 1 )
         {
             // Min int divided by it's own magnitude is -1
             result = -1;
@@ -3638,7 +3649,10 @@ public:
             result = div_signed_uint64 < T, U, sizeof(T) < sizeof(std::int64_t) > ::divide(t, u);
         }
         else // Corner case
-        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_min<T>() )
+        // DivisionMethod only gets here when T is signed, so max + 1 is the magnitude of
+        // min int. The cast is applied first, so the addition is unsigned and cannot overflow.
+        // Casting min int directly would sign extend it when T is smaller than 64 bits.
+        if( t == safeint_internal::safeint_min<T>() && u == (std::uint64_t)safeint_internal::safeint_max<T>() + 1 )
         {
             // Min int divided by it's own magnitude is -1
             result = -1;
@@ -4765,12 +4779,16 @@ public:
         }
         else
         {
-            T tmp = lhs;
             // we're now effectively adding
-            result = lhs + AbsValueHelper< U, GetAbsMethod< U >::method >::Abs( rhs );
+            // operator -= passes the same variable as lhs and result,
+            // so don't write to result until we know it won't throw
+            T tmp = lhs + AbsValueHelper< U, GetAbsMethod< U >::method >::Abs( rhs );
 
-            if(result >= tmp)
+            if(tmp >= lhs)
+            {
+                result = tmp;
                 return;
+            }
         }
 
         E::SafeIntOnOverflow();
@@ -4943,7 +4961,7 @@ public:
         {
             // we effectively have an addition
             // which cannot overflow internally
-            std::uint64_t tmp = (std::uint64_t)lhs + (std::uint64_t)( -rhs );
+            std::uint64_t tmp = (std::uint64_t)lhs + ( ~(std::uint64_t)( rhs ) + 1 ); // negation safe
 
             if( tmp <= (std::uint64_t)safeint_internal::safeint_max<T>() )
             {
@@ -4969,7 +4987,7 @@ public:
         {
             // we effectively have an addition
             // which cannot overflow internally
-            std::uint64_t tmp = (std::uint64_t)lhs + (std::uint64_t)( -rhs );
+            std::uint64_t tmp = (std::uint64_t)lhs + ( ~(std::uint64_t)( rhs ) + 1 ); // negation safe
 
             if( tmp <= (std::uint64_t)safeint_internal::safeint_max<T>() )
             {
@@ -6774,11 +6792,13 @@ public:
         // Perform the addition in unsigned for signed T to avoid the
         // signed-overflow UB on (m_int + AlignValue) near max(T).  The
         // post-check below will still detect the wrap.
-        m_int = align_addmask< T, std::numeric_limits< T >::is_signed >::value( m_int, AlignValue );
+        // Don't write to m_int until we know it won't throw.
+        const T aligned = align_addmask< T, std::numeric_limits< T >::is_signed >::value( m_int, AlignValue );
 
-        if( m_int <= 0 )
+        if( aligned <= 0 )
             E::SafeIntOnOverflow();
 
+        m_int = aligned;
         return *this;
     }
 

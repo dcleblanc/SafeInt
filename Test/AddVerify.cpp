@@ -83,7 +83,7 @@ void AddVerify()
 	AddVerifyBase<std::int64_t, std::uint64_t>("int64_uint64");
 	AddVerifyBase<std::int64_t, std::uint32_t>("int64_uint32");
 	AddVerifyBase<std::int64_t, std::uint16_t>("int64_uint16");
-	AddVerifyBase<std::int64_t, std::uint16_t>("int64_uint8");
+	AddVerifyBase<std::int64_t, std::uint8_t>("int64_uint8");
 
     // Signed int64, signed cases
 	AddVerifyBase<std::int64_t, std::int64_t>("int64_int64");
