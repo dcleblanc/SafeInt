@@ -13,6 +13,8 @@ void add_test(void);
 void mult_test(void);
 void div_test(void);
 void sub_test(void);
+void cast_test(void);
+void named_type_test(void);
 
 int main(int argc, char* argv[])
 {
@@ -23,6 +25,8 @@ int main(int argc, char* argv[])
 	mult_test();
 	div_test();
 	sub_test();
+	cast_test();
+	named_type_test();
 
 	return 0;
 }

@@ -30,7 +30,7 @@ extern "C"
 	int check_cast_int8_int64(int64_t in)
 	int check_cast_int8_uint64(uint64_t in)
 
-	// Casting to int64
+	// Casting to int16
 	int check_cast_int16_int32(int32_t in)
 	int check_cast_int16_uint32(uint32_t in)
 	int check_cast_int16_int64(int64_t in)
@@ -40,6 +40,8 @@ extern "C"
 	int check_cast_int32_uint32(uint32_t in)
 	int check_cast_int32_int64(int64_t in)
 	int check_cast_int32_uint64(uint64_t in)
+
+	// Casting to int64
 	int check_cast_int64_uint64(uint64_t in)
 
 	// Casting to uint8
@@ -116,6 +118,9 @@ extern "C"
 	// that have the signature of:
 	//
 	// bool check_op_intXX_intYY(intXX a, intYY b, intXX* ret)
+	//
+	// These return true if the operation succeeded, and false if it did not.
+	// If the function returns false, the value in *ret is undefined, do not use it.
 
 	int32_t safe_add_int32_int32(int32_t a, int32_t b)
 	int32_t safe_add_int32_uint32(int32_t a, uint32_t b)
@@ -138,25 +143,25 @@ extern "C"
 	uint64_t safe_add_uint64_uint64(uint64_t a, uint64_t b)
 
 	// Multiplication
-	int32_t safe_div_int32_int32(int32_t a, int32_t b)
-	int32_t safe_div_int32_uint32(int32_t a, uint32_t b)
-	int32_t safe_div_int32_int64(int32_t a, int64_t b)
-	int32_t safe_div_int32_uint64(int32_t a, uint64_t b)
+	int32_t safe_mul_int32_int32(int32_t a, int32_t b)
+	int32_t safe_mul_int32_uint32(int32_t a, uint32_t b)
+	int32_t safe_mul_int32_int64(int32_t a, int64_t b)
+	int32_t safe_mul_int32_uint64(int32_t a, uint64_t b)
 
-	uint32_t safe_div_uint32_int32(uint32_t a, int32_t b)
-	uint32_t safe_div_uint32_uint32(uint32_t a, uint32_t b)
-	uint32_t safe_div_uint32_int64(uint32_t a, int64_t b)
-	uint32_t safe_div_uint32_uint64(uint32_t a, uint64_t b)
+	uint32_t safe_mul_uint32_int32(uint32_t a, int32_t b)
+	uint32_t safe_mul_uint32_uint32(uint32_t a, uint32_t b)
+	uint32_t safe_mul_uint32_int64(uint32_t a, int64_t b)
+	uint32_t safe_mul_uint32_uint64(uint32_t a, uint64_t b)
 
-	int64_t safe_div_int64_int32(int64_t a, int32_t b)
-	int64_t safe_div_int64_uint32(int64_t a, uint32_t b)
-	int64_t safe_div_int64_int64(int64_t a, int64_t b)
-	int64_t safe_div_int64_uint64(int64_t a, uint64_t b)
+	int64_t safe_mul_int64_int32(int64_t a, int32_t b)
+	int64_t safe_mul_int64_uint32(int64_t a, uint32_t b)
+	int64_t safe_mul_int64_int64(int64_t a, int64_t b)
+	int64_t safe_mul_int64_uint64(int64_t a, uint64_t b)
 
-	uint64_t safe_div_uint64_int32(uint64_t a, int32_t b)
-	uint64_t safe_div_uint64_uint32(uint64_t a, uint32_t b)
-	uint64_t safe_div_uint64_int64(uint64_t a, int64_t b)
-	uint64_t safe_div_uint64_uint64(uint64_t a, uint64_t b)
+	uint64_t safe_mul_uint64_int32(uint64_t a, int32_t b)
+	uint64_t safe_mul_uint64_uint32(uint64_t a, uint32_t b)
+	uint64_t safe_mul_uint64_int64(uint64_t a, int64_t b)
+	uint64_t safe_mul_uint64_uint64(uint64_t a, uint64_t b)
 
 	// Division
 	int32_t safe_div_int32_int32(int32_t a, int32_t b)
@@ -228,8 +233,8 @@ extern char SAFE_MATH_CHECK_INT_IS_32[1 / ((sizeof(int) - 4) ? 0 : 1)];
 static inline char safe_cast_char_int(int in) { return safe_cast_int8_int32(in); }
 static inline char safe_cast_char_uint(unsigned int in) { return safe_cast_int8_uint32(in); }
 
-static inline int check_cast_char_int(int in) { return safe_cast_int8_int32(in); }
-static inline int check_cast_char_uint(unsigned int in) { return safe_cast_int8_uint32(in); }
+static inline int check_cast_char_int(int in) { return check_cast_int8_int32(in); }
+static inline int check_cast_char_uint(unsigned int in) { return check_cast_int8_uint32(in); }
 
 #if SAFE_MATH_LONG == 64
 static inline char safe_cast_char_long(long in) { return safe_cast_int8_int64(in); }

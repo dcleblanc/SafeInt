@@ -148,6 +148,7 @@
     <ClCompile Include="safe_math_test_div.cpp" />
     <ClCompile Include="safe_math_test_mult.cpp" />
     <ClCompile Include="safe_math_test_sub.cpp" />
+    <ClCompile Include="safe_math_test_types.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\safe_math.h" />

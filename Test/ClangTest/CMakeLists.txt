@@ -212,6 +212,7 @@ else()
         ../c_safe_math/safe_math_test_div.cpp
         ../c_safe_math/safe_math_test_mult.cpp
         ../c_safe_math/safe_math_test_sub.cpp
+        ../c_safe_math/safe_math_test_types.cpp
         ../AddTestCase.cpp
         ../DivTestCase.cpp
         ../MultTestCase.cpp

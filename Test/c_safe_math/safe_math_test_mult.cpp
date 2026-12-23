@@ -166,7 +166,7 @@ extern "C" void mult_test()
 	}
 	catch (std::exception& err)
 	{
-		std::cout << "Multiplication tests failed - " << err.what() << std::endl;
+		std::cout << "Error: Multiplication tests failed - " << err.what() << std::endl;
 	}
 
 	return;

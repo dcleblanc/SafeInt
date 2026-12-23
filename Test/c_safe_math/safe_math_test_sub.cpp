@@ -168,7 +168,7 @@ extern "C" void sub_test()
 	}
 	catch (std::exception& err)
 	{
-		std::cout << "Subtraction tests failed - " << err.what() << std::endl;
+		std::cout << "Error: Subtraction tests failed - " << err.what() << std::endl;
 	}
 
 	return;

@@ -166,7 +166,7 @@ extern "C" void div_test()
 	}
 	catch (std::exception& err)
 	{
-		std::cout << "Division tests failed - " << err.what() << std::endl;
+		std::cout << "Error: Division tests failed - " << err.what() << std::endl;
 	}
 
 	return;
