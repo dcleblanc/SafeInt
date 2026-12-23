@@ -196,6 +196,7 @@ else()
     ../c_safe_math/safe_math_test_div.cpp
     ../c_safe_math/safe_math_test_mult.cpp
     ../c_safe_math/safe_math_test_sub.cpp
+    ../c_safe_math/safe_math_test_types.cpp
     ../AddTestCase.cpp
     ../DivTestCase.cpp
     ../MultTestCase.cpp
@@ -203,7 +204,8 @@ else()
     )
 
     target_compile_definitions(safe_math_test_gcc PUBLIC)
-    target_compile_options(safe_math_test_gcc PUBLIC)
+    # gcc only drops writes made through the wrong pointer type at -O2, -O3 hides the problem
+    target_compile_options(safe_math_test_gcc PUBLIC -O2)
 
     add_executable(safe_math_compile_gcc
     ../c_safe_math/safe_math_compile.c

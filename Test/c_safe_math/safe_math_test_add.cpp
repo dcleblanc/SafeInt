@@ -164,7 +164,7 @@ extern "C" void add_test()
 	}
 	catch (std::exception& err)
 	{
-		std::cout << "Addition tests failed - " << err.what() << std::endl;
+		std::cout << "Error: Addition tests failed - " << err.what() << std::endl;
 	}
 
 	return;

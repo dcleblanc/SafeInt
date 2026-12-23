@@ -228,8 +228,8 @@ extern char SAFE_MATH_CHECK_INT_IS_32[1 / ((sizeof(int) - 4) ? 0 : 1)];
 static inline char safe_cast_char_int(int in) { return safe_cast_int8_int32(in); }
 static inline char safe_cast_char_uint(unsigned int in) { return safe_cast_int8_uint32(in); }
 
-static inline int check_cast_char_int(int in) { return safe_cast_int8_int32(in); }
-static inline int check_cast_char_uint(unsigned int in) { return safe_cast_int8_uint32(in); }
+static inline int check_cast_char_int(int in) { return check_cast_int8_int32(in); }
+static inline int check_cast_char_uint(unsigned int in) { return check_cast_int8_uint32(in); }
 
 #if SAFE_MATH_LONG == 64
 static inline char safe_cast_char_long(long in) { return safe_cast_int8_int64(in); }
