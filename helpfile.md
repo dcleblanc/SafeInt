@@ -19,7 +19,7 @@ Support for constexpr varies with compiler, version of compiler, and the version
 ### Supported C++ Versions
 This library was originally developed under a compiler which only supported the C++98 standard and should theoretically still compile under some very old compilers, assuming that template support was sufficient. Some of the compilers used circa 2003 didn't have enough template support, but hopefully you're not compiling your code with antique unsupported compilers.
 
-Note that compilation with C++ versions higher than C++17 are not currently part of the test suite, but shouldn't cause issues. If problems do occur when compiling with more recent C++ versions, please file an issue on GitHub.
+Note that C++20 and C++23 are covered by the compile tests, but the runtime tests are only built as C++11. If problems do occur when compiling with more recent C++ versions, please file an issue on GitHub.
 
 ### Disabling Exceptions
 Some environments do not support exceptions. The library will attempt to detect whether exceptions are enabled and if not enabled, will by default use the InvalidParameterExceptionHandler. The InvalidParameterExceptionHandler calls __failfast when compiled with the Microsoft Visual Studio Compiler, and calls abort() otherwise. If you would prefer some other mechanism, see User-supplied Exceptions.

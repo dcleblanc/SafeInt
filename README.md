@@ -19,3 +19,32 @@ My bug priority is as follows:
 3) The code could be tidier - while the goal is to use very clean, standard C++, it's nearly 7300 LOC, and it isn't perfect. I might take these if I happen to be making changes in that area. Or if you can show me that a change results in more efficient assembly, which makes it category (1).
 
 Note - the large Archive directory tree has been moved to the archive branch, and deleted from master. It is only of dubious historical interest.
+
+## Building and running the tests
+
+SafeInt is header-only, so there is nothing to build in order to use it. To build and run the tests on Linux or a Mac, start from the project directory:
+
+```sh
+mkdir build
+cd build
+cmake ..
+make -j8
+ctest --output-on-failure
+```
+
+The tests are built with each of clang++, g++ and cl.exe that CMake finds. The `cmake` output shows which ones were skipped. On a Mac, g++ is normally another name for Apple clang.
+
+### Options
+
+Pass options to `cmake`, for example `cmake -DSAFEINT_TEST_FULL=ON ..`
+
+| Option | Default | Purpose |
+|---|---|---|
+| `SAFEINT_TEST_FULL` | `OFF` | Also run the clang and gcc runtime tests at `-O2`, `-O3` and `-Os`, without `-ftrapv` or sanitizers. This takes longer to build. Please use it when changing the headers, because some problems only show up when the optimizer takes advantage of undefined behavior. |
+| `SAFEINT_BUILD_TESTING` | `ON`, or `OFF` when SafeInt is part of another CMake project | Build the tests. Turn this off if you only want to install the headers. |
+
+To list the options and their current values, run `cmake -LH ..` from the build directory.
+
+### Adding a test file
+
+The source files and test targets shared by all the compilers are in `Test/SafeIntTests.cmake`. The `CMakeLists.txt` for each compiler has only the options for that compiler.
