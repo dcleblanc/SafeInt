@@ -165,7 +165,7 @@ namespace TestConstExpr
 		static const int pl = +ConstSafeInt<T>();
 	}
 
-#if CPLUSPLUS_STD == CPLUSPLUS_14
+#if CPLUSPLUS_STD >= CPLUSPLUS_14
 	template <typename T, typename U>
 	SAFEINT_CONSTEXPR14 T DivOperator()
 	{
@@ -393,8 +393,9 @@ namespace TestConstExpr
 		static_assert((T)3 % SafeInt<U>(2), "Modulus");
 
 		// Multiplication
-        // Multiplication must either use intrinsics OR constexpr, but not both because the intrinsics aren't marked constexpr
-#if !SAFEINT_USE_INTRINSICS
+        // The Microsoft intrinsics are not constexpr, so there we can only check the helpers that do not use them,
+        // see TestMultiplyHelpers. The gcc and clang builtin functions are constexpr.
+#if !SAFEINT_USE_INTRINSICS || SAFEINT_COMPILER != SAFEINT_COMPILER_VISUAL_STUDIO
 		static_assert(SafeInt<T>((T)3) * (U)2, "Multiplication");
 		static_assert(SafeInt<T>((T)3) * SafeInt<T>(2), "Multiplication");
 		static_assert((SafeInt<T>((T)3) *= (U)2), "Multiplication");
@@ -511,7 +512,7 @@ namespace TestConstExpr
 		static_assert(SafeLessThan((T)1, (U)2), "SafeLessThan");
 		static_assert(SafeLessThanEquals((T)1, (U)2), "SafeLessThanEquals");
 		static_assert(SafeModulusTest<T, U>(), "SafeModulus");
-#if !SAFEINT_USE_INTRINSICS
+#if !SAFEINT_USE_INTRINSICS || SAFEINT_COMPILER != SAFEINT_COMPILER_VISUAL_STUDIO
 		static_assert(SafeMultiplyTest<T, U>(), "SafeMultiply");
 #endif
 		static_assert(SafeDivideTest<T, U>(), "SafeDivide");
@@ -641,7 +642,56 @@ namespace TestConstExpr
 		static_assert(-SafeInt<T>((T)1), "operator -");
 	}
 
-	void TestSignedOnly()
+	// Dividing an unsigned int of at least 32 bits by a negative number is a special case
+	template <typename T, typename U>
+	SAFEINT_CONSTEXPR14 void UnsignedDivNegative()
+	{
+		static_assert((T)((U)10 / SafeInt<T>((T)-2)) == (T)-5, "Unsigned divided by negative");
+	}
+
+	template <typename T>
+	SAFEINT_CONSTEXPR14 void UnsignedDivNegativeT()
+	{
+		UnsignedDivNegative<T, unsigned int>();
+		UnsignedDivNegative<T, unsigned long>();
+		UnsignedDivNegative<T, unsigned long long>();
+	}
+
+	static void TestUnsignedDivNegative()
+	{
+		UnsignedDivNegativeT<signed char>();
+		UnsignedDivNegativeT<signed short>();
+		UnsignedDivNegativeT<signed int>();
+		UnsignedDivNegativeT<signed long>();
+		UnsignedDivNegativeT<signed long long>();
+
+		// The result is the minimum value, which has its own code path
+		static_assert((std::int8_t)(128u / SafeInt<std::int8_t>((std::int8_t)-1)) == std::numeric_limits<std::int8_t>::min(), "Minimum int8");
+		static_assert((std::int32_t)(0x80000000u / SafeInt<std::int32_t>(-1)) == std::numeric_limits<std::int32_t>::min(), "Minimum int32");
+		static_assert((std::int64_t)(0x8000000000000000ull / SafeInt<std::int64_t>(-1)) == std::numeric_limits<std::int64_t>::min(), "Minimum int64");
+	}
+
+	template <typename T, typename U, int method>
+	SAFEINT_CONSTEXPR14 T MultiplyHelper(T t, U u)
+	{
+		T ret = 0;
+		return MultiplicationHelper<T, U, method>::Multiply(t, u, ret) ? ret : (T)0;
+	}
+
+	// These do not need intrinsics on any compiler, so they must always be constexpr.
+	// With the Microsoft intrinsics, SafeInt operator * is not constexpr, so call the helpers directly.
+	static void TestMultiplyHelpers()
+	{
+		static_assert(MultiplyHelper<std::int16_t, std::int16_t, MultiplicationState_CastInt>(2, -3) == -6, "CastInt");
+		static_assert(MultiplyHelper<std::uint16_t, std::uint16_t, MultiplicationState_CastUint>(2, 3) == 6, "CastUint");
+		static_assert(MultiplyHelper<std::int32_t, std::int32_t, MultiplicationState_CastInt64>(2, -3) == -6, "CastInt64");
+		static_assert(MultiplyHelper<std::uint32_t, std::uint32_t, MultiplicationState_CastUint64>(2, 3) == 6, "CastUint64");
+		static_assert(MultiplyHelper<std::uint32_t, std::uint64_t, MultiplicationState_UintUint64>(2, 3) == 6, "UintUint64");
+		static_assert(MultiplyHelper<std::uint32_t, std::int64_t, MultiplicationState_UintInt64>(2, 3) == 6, "UintInt64");
+		static_assert(MultiplyHelper<std::int32_t, std::uint64_t, MultiplicationState_IntUint64>(-2, 3) == -6, "IntUint64");
+	}
+
+	static void TestSignedOnly()
 	{
 		SignedOnly<signed char>();
 		SignedOnly<signed short>();
@@ -659,9 +709,11 @@ namespace TestConstExpr
 		ComparisonTestT<T>();
 		ConstCastTestT<T>();
 
-#if CPLUSPLUS_STD == CPLUSPLUS_14
+#if CPLUSPLUS_STD >= CPLUSPLUS_14
 		StaticAssertTest<T>();
 		TestSignedOnly();
+		TestMultiplyHelpers();
+		TestUnsignedDivNegative();
 
 		ConstAddT<T>();
 		ConstSubtractT<T>();
@@ -669,7 +721,7 @@ namespace TestConstExpr
 #endif
 	}
 
-	void ConstExprTest()
+	static void ConstExprTest()
 	{
 		ConstExprTestT<char>();
 		ConstExprTestT<signed char>();

@@ -36,7 +36,7 @@ static const IncTest< std::uint8_t > inc_uint8[] =
 	{ 0xff, 0x00, false},
 };
 
-void PreIncTestUint8()
+static void PreIncTestUint8()
 {
 	size_t i;
 
@@ -65,7 +65,7 @@ void PreIncTestUint8()
 	}
 }
 
-void PostIncTestUint8()
+static void PostIncTestUint8()
 {
 	size_t i;
 
@@ -107,7 +107,7 @@ static const IncTest< std::uint16_t > inc_uint16[] =
 	{ 0xffff, 0x0000, false},
 };
 
-void PreIncTestUint16()
+static void PreIncTestUint16()
 {
 	size_t i;
 
@@ -136,7 +136,7 @@ void PreIncTestUint16()
 	}
 }
 
-void PostIncTestUint16()
+static void PostIncTestUint16()
 {
 	size_t i;
 
@@ -178,7 +178,7 @@ static const IncTest< std::uint32_t > inc_uint32[] =
 	{ 0xffffffff, 0x00000000, false},
 };
 
-void PreIncTestUint32()
+static void PreIncTestUint32()
 {
 	size_t i;
 
@@ -207,7 +207,7 @@ void PreIncTestUint32()
 	}
 }
 
-void PostIncTestUint32()
+static void PostIncTestUint32()
 {
 	size_t i;
 
@@ -257,7 +257,7 @@ static const IncTest< std::uint64_t > inc_uint64[] =
 	{ 0xffffffffffffffff, 0x0000000000000000, false},
 };
 
-void PreIncTestUint64()
+static void PreIncTestUint64()
 {
 	size_t i;
 
@@ -288,7 +288,7 @@ void PreIncTestUint64()
 	}
 }
 
-void PostIncTestUint64()
+static void PostIncTestUint64()
 {
 	size_t i;
 
@@ -332,7 +332,7 @@ static const IncTest< std::int8_t > inc_int8[] =
 	{ 0xff, 0x00, true},
 };
 
-void PreIncTestInt8()
+static void PreIncTestInt8()
 {
 	size_t i;
 
@@ -361,7 +361,7 @@ void PreIncTestInt8()
 	}
 }
 
-void PostIncTestInt8()
+static void PostIncTestInt8()
 {
 	size_t i;
 
@@ -403,7 +403,7 @@ static const IncTest< std::int16_t > inc_int16[] =
 	{ 0xffff, 0x0000, true},
 };
 
-void PreIncTestInt16()
+static void PreIncTestInt16()
 {
 	size_t i;
 
@@ -432,7 +432,7 @@ void PreIncTestInt16()
 	}
 }
 
-void PostIncTestInt16()
+static void PostIncTestInt16()
 {
 	size_t i;
 
@@ -474,7 +474,7 @@ static const IncTest< std::int32_t > inc_int32[] =
 	{ 0xffffffff, 0x00000000, true},
 };
 
-void PreIncTestInt32()
+static void PreIncTestInt32()
 {
 	size_t i;
 
@@ -503,7 +503,7 @@ void PreIncTestInt32()
 	}
 }
 
-void PostIncTestInt32()
+static void PostIncTestInt32()
 {
 	size_t i;
 
@@ -553,7 +553,7 @@ static const IncTest< std::int64_t > inc_int64[] =
 	{ 0xffffffffffffffff, 0x0000000000000000, true},
 };
 
-void PreIncTestInt64()
+static void PreIncTestInt64()
 {
 	size_t i;
 
@@ -582,7 +582,7 @@ void PreIncTestInt64()
 	}
 }
 
-void PostIncTestInt64()
+static void PostIncTestInt64()
 {
 	size_t i;
 
@@ -624,7 +624,7 @@ static const DecTest< std::uint8_t > dec_uint8[] =
 	{ 0xff, 0xfe, true},
 };
 
-void PreDecTestUint8()
+static void PreDecTestUint8()
 {
 	size_t i;
 
@@ -653,7 +653,7 @@ void PreDecTestUint8()
 	}
 }
 
-void PostDecTestUint8()
+static void PostDecTestUint8()
 {
 	size_t i;
 
@@ -695,7 +695,7 @@ static const DecTest< std::uint16_t > dec_uint16[] =
 	{ 0xffff, 0xfffe, true},
 };
 
-void PreDecTestUint16()
+static void PreDecTestUint16()
 {
 	size_t i;
 
@@ -724,7 +724,7 @@ void PreDecTestUint16()
 	}
 }
 
-void PostDecTestUint16()
+static void PostDecTestUint16()
 {
 	size_t i;
 
@@ -766,7 +766,7 @@ static const DecTest< std::uint32_t > dec_uint32[] =
 	{ 0xffffffff, 0xfffffffe, true},
 };
 
-void PreDecTestUint32()
+static void PreDecTestUint32()
 {
 	size_t i;
 
@@ -795,7 +795,7 @@ void PreDecTestUint32()
 	}
 }
 
-void PostDecTestUint32()
+static void PostDecTestUint32()
 {
 	size_t i;
 
@@ -845,7 +845,7 @@ static const DecTest< std::uint64_t > dec_uint64[] =
 	{ 0xffffffffffffffff, 0xfffffffffffffffe, true},
 };
 
-void PreDecTestUint64()
+static void PreDecTestUint64()
 {
 	size_t i;
 
@@ -876,7 +876,7 @@ void PreDecTestUint64()
 	}
 }
 
-void PostDecTestUint64()
+static void PostDecTestUint64()
 {
 	size_t i;
 
@@ -920,7 +920,7 @@ static const DecTest< std::int8_t > dec_int8[] =
 	{ 0xff, 0xfe, true},
 };
 
-void PreDecTestInt8()
+static void PreDecTestInt8()
 {
 	size_t i;
 
@@ -949,7 +949,7 @@ void PreDecTestInt8()
 	}
 }
 
-void PostDecTestInt8()
+static void PostDecTestInt8()
 {
 	size_t i;
 
@@ -991,7 +991,7 @@ static const DecTest< std::int16_t > dec_int16[] =
 	{ 0xffff, 0xfffe, true},
 };
 
-void PreDecTestInt16()
+static void PreDecTestInt16()
 {
 	size_t i;
 
@@ -1020,7 +1020,7 @@ void PreDecTestInt16()
 	}
 }
 
-void PostDecTestInt16()
+static void PostDecTestInt16()
 {
 	size_t i;
 
@@ -1062,7 +1062,7 @@ static const DecTest< std::int32_t > dec_int32[] =
 	{ 0xffffffff, 0xfffffffe, true},
 };
 
-void PreDecTestInt32()
+static void PreDecTestInt32()
 {
 	size_t i;
 
@@ -1091,7 +1091,7 @@ void PreDecTestInt32()
 	}
 }
 
-void PostDecTestInt32()
+static void PostDecTestInt32()
 {
 	size_t i;
 
@@ -1141,7 +1141,7 @@ static const DecTest< std::int64_t > dec_int64[] =
 	{ 0xffffffffffffffff, 0xfffffffffffffffe, true},
 };
 
-void PreDecTestInt64()
+static void PreDecTestInt64()
 {
 	size_t i;
 
@@ -1170,7 +1170,7 @@ void PreDecTestInt64()
 	}
 }
 
-void PostDecTestInt64()
+static void PostDecTestInt64()
 {
 	size_t i;
 
@@ -1220,6 +1220,7 @@ void IncDecVerify()
 	PreIncTestInt64();
 	PostIncTestInt64();
 
+	PreDecTestUint8();
 	PostDecTestUint8();
 	PreDecTestUint16();
 	PostDecTestUint16();

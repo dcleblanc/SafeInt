@@ -875,7 +875,7 @@ public:
         if( t != safeint_internal::safeint_min<T>() )
         {
             // cast prevents unneeded checks in the case of small ints
-            return -t;
+            return (T)( -t );
         }
         E::SafeIntOnOverflow();
     }
@@ -885,7 +885,7 @@ public:
         // corner case
         if (t != safeint_internal::safeint_min<T>())
         {
-            out = -t;
+            out = (T)( -t );
             return true;
         }
         return false;
@@ -7115,7 +7115,7 @@ public:
 template < typename T, typename U, typename E > class DivisionNegativeCornerCaseHelper< T, U, E, true >
 {
 public:
-    SAFE_INT_NODISCARD static bool NegativeCornerCase( U lhs, SafeInt< T, E > rhs, SafeInt<T, E>& result ) SAFEINT_CPP_THROW
+    SAFE_INT_NODISCARD SAFEINT_CONSTEXPR14 static bool NegativeCornerCase( U lhs, SafeInt< T, E > rhs, SafeInt<T, E>& result ) SAFEINT_CPP_THROW
     {
         // Problem case - normal casting behavior changes meaning
         // flip rhs to positive

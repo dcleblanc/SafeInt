@@ -291,7 +291,7 @@ public:
 };
 #endif
 
-void MoveRegression()
+static void MoveRegression()
 {
 	#if CPLUSPLUS_STD == CPLUSPLUS_17
 	Union<std::string, SafeInt<int64_t>> x;
@@ -299,7 +299,7 @@ void MoveRegression()
 	x = std::move(y);
 	#endif
 }
-void CompileMe()
+static void CompileMe()
 {
 	CompileType<char>();
 	CompileType<unsigned char>();

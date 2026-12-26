@@ -55,7 +55,7 @@ namespace cast_verify
 		}
 	}
 
-	void TestDouble()
+	static void TestDouble()
 	{
 		CastTest<double> tests[5];
 
@@ -81,7 +81,7 @@ namespace cast_verify
 		}
 	}
 
-	void TestFloat()
+	static void TestFloat()
 	{
 		CastTest<float> tests[5];
 
@@ -437,7 +437,7 @@ namespace cast_verify
 		RunBoundary_Uint64<U>(sourceName);
 	}
 
-	void TestFloatToIntMatrix()
+	static void TestFloatToIntMatrix()
 	{
 		RunAllCommon<float>("float");
 
@@ -711,7 +711,7 @@ namespace cast_verify
 		RunIntToFloatBoundary<std::uint64_t, F>("uint64", targetName);
 	}
 
-	void TestIntToFloatMatrix()
+	static void TestIntToFloatMatrix()
 	{
 		RunIntToFloatForTarget<float>("float");
 		RunIntToFloatForTarget<double>("double");
@@ -752,7 +752,7 @@ namespace cast_verify
 		}
 	}
 
-	void TestIntToInt()
+	static void TestIntToInt()
 	{
 		// int32 -> uint32: negative value must throw (CastCheckLTZero, line 1412)
 		CheckIntCast<std::uint32_t, std::int32_t>("int32->uint32 -1",    -1, false);

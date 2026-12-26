@@ -101,7 +101,7 @@ static const SubValue uint32_int64_2_values[] =
     { 0xffffffff, (std::int64_t)0x8000000000000000, false, 0 },
 };
 
-void SubVerifyUint32Int64_2()
+static void SubVerifyUint32Int64_2()
 {
     for (size_t i = 0; i < COUNTOF(uint32_int64_2_values); ++i)
     {
@@ -248,7 +248,7 @@ namespace negation_verify
             std::cerr << "Error in NegationVerifyT nothrow (2): " << std::endl;
     }
 
-    void NegationVerifyAll()
+    static void NegationVerifyAll()
     {
         NegationVerifyT< std::int8_t>();
         NegationVerifyT< std::int16_t>();
