@@ -46,6 +46,8 @@ if(SAFEINT_BUILD_TESTING)
     # - default
     # - without built-in 128-bit support
     # - without intrinsics
+    # - all of the above, plus the C library, at several optimization levels
+    #   (clang and gcc, only with -DSAFEINT_TEST_FULL=ON)
 
     # Compile time tests are:
     # - default C++11
