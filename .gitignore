@@ -1,13 +1,4 @@
-/Test/c_safe_math/Debug
-/Test/c_safe_math/x64/Debug
-/Test/c_safe_math/c_safe_math.vcxproj.filters
-/Test/c_safe_math/c_safe_math.vcxproj.user
-/Test/c_safe_math/Release
-/Test/c_safe_math/x64/Release
 build/
 /Test/MsvcTest/.vs
 /Test/MsvcTest/CMakeSettings.json
 /.vs
-Test/c_safe_math/c_safe_math.vcxproj
-/Test/SafeIntTestVS17/Scratch/Scratch.exe
-/Test/SafeIntTestVS17/Scratch/Scratch.obj

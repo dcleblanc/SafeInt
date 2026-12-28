@@ -107,6 +107,18 @@ function(safeint_add_compile_test name)
     target_compile_options(${name} PRIVATE ${ARGN})
 endfunction()
 
+# clang and gcc only.
+# CompileTest_<compiler>14 uses int128 for multiplication on most platforms. These check
+# that the intrinsics, and the older code, also work with constexpr.
+function(safeint_add_multiply_compile_tests compiler)
+    safeint_add_compile_test(CompileTest_${compiler}14_NoInt128 ${ARGN} -std=c++14)
+    target_compile_definitions(CompileTest_${compiler}14_NoInt128 PRIVATE SAFEINT_HAS_INT128=0)
+
+    safeint_add_compile_test(CompileTest_${compiler}14_NoIntrinsic ${ARGN} -std=c++14)
+    target_compile_definitions(CompileTest_${compiler}14_NoIntrinsic PRIVATE
+        SAFEINT_USE_INTRINSICS=0 SAFEINT_HAS_INT128=0)
+endfunction()
+
 function(safeint_add_c_compile_test compiler)
     add_executable(safe_math_compile_${compiler} ${SAFEINT_C_COMPILE_SOURCES})
     target_compile_options(safe_math_compile_${compiler} PRIVATE ${ARGN})

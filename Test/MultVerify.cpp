@@ -15,7 +15,7 @@ T ExpectedProduct(T t, U u)
 	return (T)( (std::uint64_t)t * (std::uint64_t)u );
 }
 
-void MultVerifyUint64Uint64()
+static void MultVerifyUint64Uint64()
 {
 	TestVector< std::uint64_t, std::uint64_t, OpType::Mult > tests;
 	TestCase<std::uint64_t, std::uint64_t, OpType::Mult > test = tests.GetNext();
@@ -55,7 +55,7 @@ void MultVerifyUint64Uint64()
 	}
 }
 
-void MultVerifyUint64Uint()
+static void MultVerifyUint64Uint()
 {
 	TestVector< std::uint64_t, std::uint32_t, OpType::Mult > tests;
 	TestCase<std::uint64_t, std::uint32_t, OpType::Mult > test = tests.GetNext();
@@ -94,7 +94,7 @@ void MultVerifyUint64Uint()
 	}
 }
 
-void MultVerifyUintUint64()
+static void MultVerifyUintUint64()
 {
 	TestVector< std::uint32_t, std::uint64_t, OpType::Mult > tests;
 	TestCase<std::uint32_t, std::uint64_t, OpType::Mult > test = tests.GetNext();
@@ -133,7 +133,7 @@ void MultVerifyUintUint64()
 	}
 }
 
-void MultVerifyUint32Uint32()
+static void MultVerifyUint32Uint32()
 {
 	TestVector< std::uint32_t, std::uint32_t, OpType::Mult > tests;
 	TestCase<std::uint32_t, std::uint32_t, OpType::Mult > test = tests.GetNext();
@@ -172,7 +172,7 @@ void MultVerifyUint32Uint32()
 	}
 }
 
-void MultVerifyUintInt64()
+static void MultVerifyUintInt64()
 {
 	TestVector< std::uint32_t, std::int64_t, OpType::Mult > tests;
 	TestCase<std::uint32_t, std::int64_t, OpType::Mult > test = tests.GetNext();
@@ -211,7 +211,7 @@ void MultVerifyUintInt64()
 	}
 }
 
-void MultVerifyUint32Int32()
+static void MultVerifyUint32Int32()
 {
 	TestVector< std::uint32_t, std::int32_t, OpType::Mult > tests;
 	TestCase<std::uint32_t, std::int32_t, OpType::Mult > test = tests.GetNext();
@@ -250,7 +250,7 @@ void MultVerifyUint32Int32()
 	}
 }
 
-void MultVerifyUint64Int64()
+static void MultVerifyUint64Int64()
 {
 	TestVector< std::uint64_t, std::int64_t, OpType::Mult > tests;
 	TestCase<std::uint64_t, std::int64_t, OpType::Mult > test = tests.GetNext();
@@ -289,7 +289,7 @@ void MultVerifyUint64Int64()
 	}
 }
 
-void MultVerifyUint64Int()
+static void MultVerifyUint64Int()
 {
 	TestVector< std::uint64_t, std::int32_t, OpType::Mult > tests;
 	TestCase<std::uint64_t, std::int32_t, OpType::Mult > test = tests.GetNext();
@@ -327,7 +327,7 @@ void MultVerifyUint64Int()
 	}
 }
 
-void MultVerifyInt64Int64()
+static void MultVerifyInt64Int64()
 {
 	TestVector< std::int64_t, std::int64_t, OpType::Mult > tests;
 	TestCase<std::int64_t, std::int64_t, OpType::Mult > test = tests.GetNext();
@@ -366,7 +366,7 @@ void MultVerifyInt64Int64()
 	}
 }
 
-void MultVerifyInt64Uint64()
+static void MultVerifyInt64Uint64()
 {
 	TestVector< std::int64_t, std::uint64_t, OpType::Mult > tests;
 	TestCase<std::int64_t, std::uint64_t, OpType::Mult > test = tests.GetNext();
@@ -405,7 +405,7 @@ void MultVerifyInt64Uint64()
 	}
 }
 
-void MultVerifyInt64Int()
+static void MultVerifyInt64Int()
 {
 	TestVector< std::int64_t, std::int32_t, OpType::Mult > tests;
 	TestCase<std::int64_t, std::int32_t, OpType::Mult > test = tests.GetNext();
@@ -445,7 +445,7 @@ void MultVerifyInt64Int()
 }
 
 
-void MultVerifyInt64Uint32()
+static void MultVerifyInt64Uint32()
 {
 	TestVector< std::int64_t, std::uint32_t, OpType::Mult > tests;
 	TestCase<std::int64_t, std::uint32_t, OpType::Mult > test = tests.GetNext();
@@ -484,7 +484,7 @@ void MultVerifyInt64Uint32()
 	}
 }
 
-void MultVerifyInt32Int64()
+static void MultVerifyInt32Int64()
 {
 	TestVector< std::int32_t, std::int64_t, OpType::Mult > tests;
 	TestCase<std::int32_t, std::int64_t, OpType::Mult > test = tests.GetNext();
@@ -523,7 +523,7 @@ void MultVerifyInt32Int64()
 	}
 }
 
-void MultVerifyInt32Int32()
+static void MultVerifyInt32Int32()
 {
 	TestVector< std::int32_t, std::int32_t, OpType::Mult > tests;
 	TestCase<std::int32_t, std::int32_t, OpType::Mult > test = tests.GetNext();
@@ -562,7 +562,7 @@ void MultVerifyInt32Int32()
 	}
 }
 
-void MultVerifyInt32Uint64()
+static void MultVerifyInt32Uint64()
 {
 	TestVector< std::int32_t, std::uint64_t, OpType::Mult > tests;
 	TestCase<std::int32_t, std::uint64_t, OpType::Mult > test = tests.GetNext();
@@ -601,7 +601,7 @@ void MultVerifyInt32Uint64()
 	}
 }
 
-void MultVerifyInt32Uint32()
+static void MultVerifyInt32Uint32()
 {
 	TestVector< std::int32_t, std::uint32_t, OpType::Mult > tests;
 	TestCase<std::int32_t, std::uint32_t, OpType::Mult > test = tests.GetNext();
@@ -768,7 +768,7 @@ static const TestCase< std::uint8_t, std::uint8_t, OpType::Mult > uint8_uint8[] 
 	{ 0xff,	0xff, false },
 };
 
-void MultVerifyUint8Uint8()
+static void MultVerifyUint8Uint8()
 {
 	size_t i;
 
@@ -1009,7 +1009,7 @@ static const TestCase< std::uint16_t, std::uint16_t, OpType::Mult > uint16_uint1
 	{ 0xffff,	0xffff, false },
 };
 
-void MultVerifyUint16Uint16()
+static void MultVerifyUint16Uint16()
 {
 	size_t i;
 
@@ -1214,7 +1214,7 @@ static const TestCase< std::int8_t, std::int8_t, OpType::Mult > int8_int8[] =
 #pragma warning( default: 4309 )
 #endif
 
-void MultVerifyInt8Int8()
+static void MultVerifyInt8Int8()
 {
 	size_t i;
 

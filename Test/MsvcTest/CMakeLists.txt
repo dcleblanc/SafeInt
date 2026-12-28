@@ -20,7 +20,11 @@ message(STATUS "MSVC available, configuring MSVC tests")
 set(CMAKE_CXX_COMPILER ${MSVC_CL})
 
 # the standard level is already at C++11, which is what we need for runtime tests
-add_compile_options(/Wall /wd4710 /wd4711)
+# /permissive- rejects non-portable code that the compiler otherwise allows.
+# It is already the default for C++20 and later.
+# 4738 is only for 32-bit, storing a float in memory might be slower.
+# The Windows headers also cause this one.
+add_compile_options(/Wall /permissive- /wd4710 /wd4711 /wd4738)
 
 # Runtime tests
 safeint_add_runtime_tests(msvc "")

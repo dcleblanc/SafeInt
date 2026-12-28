@@ -4,7 +4,7 @@
 #include "TestMain.h"
 #include "TestCase.h"
 
-void DivVerifyUint64Uint64()
+static void DivVerifyUint64Uint64()
 {
     TestVector< std::uint64_t, std::uint64_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::uint64_t, OpType::Div > test = tests.GetNext();
@@ -57,7 +57,7 @@ void DivVerifyUint64Uint64()
    }
 }
 
-void DivVerifyUint64Uint32()
+static void DivVerifyUint64Uint32()
 {
     TestVector< std::uint64_t, std::uint32_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::uint32_t, OpType::Div > test = tests.GetNext();
@@ -110,7 +110,7 @@ void DivVerifyUint64Uint32()
    }
 }
 
-void DivVerifyUint64Uint16()
+static void DivVerifyUint64Uint16()
 {
     TestVector< std::uint64_t, std::uint16_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::uint16_t, OpType::Div > test = tests.GetNext();
@@ -163,7 +163,7 @@ void DivVerifyUint64Uint16()
    }
 }
 
-void DivVerifyUint64Uint8()
+static void DivVerifyUint64Uint8()
 {
     TestVector< std::uint64_t, std::uint8_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::uint8_t, OpType::Div > test = tests.GetNext();
@@ -216,7 +216,7 @@ void DivVerifyUint64Uint8()
    }
 }
 
-void DivVerifyUint64Int64()
+static void DivVerifyUint64Int64()
 {
     TestVector< std::uint64_t, std::int64_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::int64_t, OpType::Div > test = tests.GetNext();
@@ -269,7 +269,7 @@ void DivVerifyUint64Int64()
    }
 }
 
-void DivVerifyUint64Int64_2()
+static void DivVerifyUint64Int64_2()
 {
     TestVector< std::int64_t, std::uint64_t, OpType::Div2 > tests;
     TestCase< std::int64_t, std::uint64_t, OpType::Div2 > test = tests.GetNext();
@@ -299,7 +299,7 @@ void DivVerifyUint64Int64_2()
    }
 }
 
-void DivVerifyUint64Int32()
+static void DivVerifyUint64Int32()
 {
     TestVector< std::uint64_t, std::int32_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::int32_t, OpType::Div > test = tests.GetNext();
@@ -352,7 +352,7 @@ void DivVerifyUint64Int32()
    }
 }
 
-void DivVerifyUint64Int32_2()
+static void DivVerifyUint64Int32_2()
 {
     TestVector< std::int32_t, std::uint64_t, OpType::Div2 > tests;
     TestCase< std::int32_t, std::uint64_t, OpType::Div2 > test = tests.GetNext();
@@ -382,7 +382,7 @@ void DivVerifyUint64Int32_2()
    }
 }
 
-void DivVerifyUint64Int16()
+static void DivVerifyUint64Int16()
 {
     TestVector< std::uint64_t, std::int16_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::int16_t, OpType::Div > test = tests.GetNext();
@@ -435,7 +435,7 @@ void DivVerifyUint64Int16()
    }
 }
 
-void DivVerifyUint64Int16_2()
+static void DivVerifyUint64Int16_2()
 {
     TestVector< std::int16_t, std::uint64_t, OpType::Div2 > tests;
     TestCase< std::int16_t, std::uint64_t, OpType::Div2 > test = tests.GetNext();
@@ -465,7 +465,7 @@ void DivVerifyUint64Int16_2()
    }
 }
 
-void DivVerifyUint64Int8()
+static void DivVerifyUint64Int8()
 {
     TestVector< std::uint64_t, std::int8_t, OpType::Div > tests;
     TestCase< std::uint64_t, std::int8_t, OpType::Div > test = tests.GetNext();
@@ -518,7 +518,7 @@ void DivVerifyUint64Int8()
    }
 }
 
-void DivVerifyUint64Int8_2()
+static void DivVerifyUint64Int8_2()
 {
     TestVector< std::int8_t, std::uint64_t, OpType::Div2 > tests;
     TestCase< std::int8_t, std::uint64_t, OpType::Div2 > test = tests.GetNext();
@@ -548,7 +548,7 @@ void DivVerifyUint64Int8_2()
    }
 }
 
-void DivVerifyInt64Int64()
+static void DivVerifyInt64Int64()
 {
     TestVector< std::int64_t, std::int64_t, OpType::Div > tests;
     TestCase< std::int64_t, std::int64_t, OpType::Div > test = tests.GetNext();
@@ -601,7 +601,7 @@ void DivVerifyInt64Int64()
    }
 }
 
-void DivVerifyInt64Int64_2()
+static void DivVerifyInt64Int64_2()
 {
     TestVector< std::int64_t, std::int64_t, OpType::Div > tests;
     TestCase< std::int64_t, std::int64_t, OpType::Div > test = tests.GetNext();
@@ -631,7 +631,7 @@ void DivVerifyInt64Int64_2()
    }
 }
 
-void DivVerifyInt64Int32()
+static void DivVerifyInt64Int32()
 {
     TestVector< std::int64_t, std::int32_t, OpType::Div > tests;
     TestCase< std::int64_t, std::int32_t, OpType::Div > test = tests.GetNext();
@@ -684,7 +684,7 @@ void DivVerifyInt64Int32()
    }
 }
 
-void DivVerifyInt64Int32_2()
+static void DivVerifyInt64Int32_2()
 {
     TestVector< std::int64_t, std::int32_t, OpType::Div2 > tests;
     TestCase< std::int64_t, std::int32_t, OpType::Div2 > test = tests.GetNext();
@@ -714,7 +714,7 @@ void DivVerifyInt64Int32_2()
    }
 }
 
-void DivVerifyInt64Uint64()
+static void DivVerifyInt64Uint64()
 {
     TestVector< std::int64_t, std::uint64_t, OpType::Div > tests;
     TestCase< std::int64_t, std::uint64_t, OpType::Div > test = tests.GetNext();
@@ -767,7 +767,7 @@ void DivVerifyInt64Uint64()
    }
 }
 
-void DivVerifyInt64Uint64_2()
+static void DivVerifyInt64Uint64_2()
 {
     TestVector< std::uint64_t, std::int64_t, OpType::Div2 > tests;
     TestCase< std::uint64_t, std::int64_t, OpType::Div2 > test = tests.GetNext();
@@ -797,7 +797,7 @@ void DivVerifyInt64Uint64_2()
    }
 }
 
-void DivVerifyInt64Uint32()
+static void DivVerifyInt64Uint32()
 {
     TestVector< std::int64_t, std::uint32_t, OpType::Div > tests;
     TestCase< std::int64_t, std::uint32_t, OpType::Div > test = tests.GetNext();
@@ -850,7 +850,7 @@ void DivVerifyInt64Uint32()
    }
 }
 
-void DivVerifyInt64Uint32_2()
+static void DivVerifyInt64Uint32_2()
 {
     TestVector< std::int64_t, std::uint32_t, OpType::Div2 > tests;
     TestCase< std::int64_t, std::uint32_t, OpType::Div2 > test = tests.GetNext();
@@ -882,7 +882,7 @@ void DivVerifyInt64Uint32_2()
 
 // Exercises DivisionCornerCaseHelper2: both types signed, sizeof(lhs) < sizeof(rhs).
 // Key case: INT32_MIN / SafeInt<int64_t>(-1) succeeds because result fits in int64_t.
-void DivVerifyInt32Int64_2()
+static void DivVerifyInt32Int64_2()
 {
     TestVector< std::int32_t, std::int64_t, OpType::Div2 > tests;
     TestCase< std::int32_t, std::int64_t, OpType::Div2 > test = tests.GetNext();

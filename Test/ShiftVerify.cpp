@@ -247,17 +247,6 @@ static void NamedRegressionCases()
 // the point.
 //=============================================================================
 
-// Promote any integer to uint64_t for the oracle's arithmetic, preserving
-// the value (sign-extending negatives so the bit pattern is preserved on
-// the high side and we can detect "would touch sign bit" cases below).
-template <typename T>
-static std::uint64_t to_u64(T v)
-{
-    // Two-step cast: through the same-width signed/unsigned of T to preserve
-    // the bit pattern, then widen.  For unsigned T this is just a widen.
-    return (std::uint64_t)(typename std::make_unsigned<T>::type)v;
-}
-
 // Oracle for left shift: returns true if the shift is well-defined AND the
 // result is representable in T.  This independently re-derives the rules,
 // matching the C++17 standard's stricter interpretation that SafeInt targets.

@@ -69,6 +69,7 @@ foreach(version 14 17)
     safeint_add_compile_test(CompileTest_clang${version}_NoEH ${warnings} -std=c++${version} -fno-exceptions)
 endforeach()
 
+safeint_add_multiply_compile_tests(clang ${warnings})
 safeint_add_cxx98_compile_test(clang ${warnings})
 
 safeint_add_c_compile_test(clang

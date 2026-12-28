@@ -50,5 +50,6 @@ foreach(version 14 17 20 23)
 endforeach()
 
 safeint_add_compile_test(CompileTest_gcc14_NoEH -Wall -std=c++14 -fno-exceptions)
+safeint_add_multiply_compile_tests(gcc -Wall)
 safeint_add_cxx98_compile_test(gcc -Wall)
 safeint_add_c_compile_test(gcc -Wall)
