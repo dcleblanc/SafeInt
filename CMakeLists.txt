@@ -7,8 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 include(GNUInstallDirs)
 
 # Header-only INTERFACE library.  Consumers should link against the SafeInt
-# target to pick up the include path automatically; the test subdirectories
-# already do this via target_link_libraries(... PRIVATE SafeInt).
+# target to pick up the include path automatically.  The tests do not use
+# this target, they include the headers by relative path.
 add_library(SafeInt INTERFACE)
 target_include_directories(SafeInt INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
@@ -46,6 +46,8 @@ if(SAFEINT_BUILD_TESTING)
     # - default
     # - without built-in 128-bit support
     # - without intrinsics
+    # - all of the above, plus the C library, at several optimization levels
+    #   (clang and gcc, only with -DSAFEINT_TEST_FULL=ON)
 
     # Compile time tests are:
     # - default C++11
