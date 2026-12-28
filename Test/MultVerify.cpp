@@ -7,6 +7,14 @@
 namespace mult_verify
 {
 
+// If the multiplication succeeded, then the exact answer fits in T, so it has to match the low bits
+// of the unsigned 64-bit answer. This lets us check values without needing a larger type.
+template <typename T, typename U>
+T ExpectedProduct(T t, U u)
+{
+	return (T)( (std::uint64_t)t * (std::uint64_t)u );
+}
+
 static void MultVerifyUint64Uint64()
 {
 	TestVector< std::uint64_t, std::uint64_t, OpType::Mult > tests;
@@ -14,26 +22,31 @@ static void MultVerifyUint64Uint64()
 
 	while( !tests.Done() )
 	{
-		std::uint64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint64_uint64: ", test.x, test.y, test.fExpected );
 		}
 
 		// Now test throwing version
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint64_uint64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -49,25 +62,30 @@ static void MultVerifyUint64Uint()
 
 	while (!tests.Done())
 	{
-		std::uint64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint64_uint32: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint64_uint32 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -83,25 +101,30 @@ static void MultVerifyUintUint64()
 
 	while (!tests.Done())
 	{
-		std::uint32_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint32_uint64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint32_uint64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -117,25 +140,30 @@ static void MultVerifyUint32Uint32()
 
 	while (!tests.Done())
 	{
-		std::uint32_t ret;
-		if (SafeMultiply(test.x, test.y, ret) != test.fExpected)
+		const std::uint32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg("Error in case uint32_uint32: ", test.x, test.y, test.fExpected);
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch (...)
 		{
 			fSuccess = false;
 		}
 
-		if (fSuccess != test.fExpected)
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg("Error in case uint32_uint32 throw: ", test.x, test.y, test.fExpected);
 		}
@@ -151,25 +179,30 @@ static void MultVerifyUintInt64()
 
 	while (!tests.Done())
 	{
-		std::uint32_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint32_int64: ", test.x, test.y, test.fExpected ); 
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint32_int64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -185,25 +218,30 @@ static void MultVerifyUint32Int32()
 
 	while (!tests.Done())
 	{
-		std::uint32_t ret;
-		if (SafeMultiply(test.x, test.y, ret) != test.fExpected)
+		const std::uint32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg("Error in case uint32_int32: ", test.x, test.y, test.fExpected);
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch (...)
 		{
 			fSuccess = false;
 		}
 
-		if (fSuccess != test.fExpected)
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg("Error in case uint32_int32 throw: ", test.x, test.y, test.fExpected);
 		}
@@ -219,25 +257,30 @@ static void MultVerifyUint64Int64()
 
 	while (!tests.Done())
 	{
-		std::uint64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint64_int64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint64_int64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -253,25 +296,30 @@ static void MultVerifyUint64Int()
 
 	while (!tests.Done())
 	{
-		std::uint64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::uint64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::uint64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint64_int32: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint64_int32 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -286,25 +334,30 @@ static void MultVerifyInt64Int64()
 
 	while (!tests.Done())
 	{
-		std::int64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int64_int64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int64_int64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -320,25 +373,30 @@ static void MultVerifyInt64Uint64()
 
 	while (!tests.Done())
 	{
-		std::int64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int64_uint64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int64_uint64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -354,25 +412,30 @@ static void MultVerifyInt64Int()
 
 	while (!tests.Done())
 	{
-		std::int64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int64_int32: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int64_int32 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -389,25 +452,30 @@ static void MultVerifyInt64Uint32()
 
 	while (!tests.Done())
 	{
-		std::int64_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int64_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int64_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int64_uint32: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int64_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int64_uint32 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -423,25 +491,30 @@ static void MultVerifyInt32Int64()
 
 	while (!tests.Done())
 	{
-		std::int32_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int_int64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int_int64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -457,25 +530,30 @@ static void MultVerifyInt32Int32()
 
 	while (!tests.Done())
 	{
-		std::int32_t ret;
-		if (SafeMultiply(test.x, test.y, ret) != test.fExpected)
+		const std::int32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg("Error in case int32_int32: ", test.x, test.y, test.fExpected);
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch (...)
 		{
 			fSuccess = false;
 		}
 
-		if (fSuccess != test.fExpected)
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg("Error in case int32_int32 throw: ", test.x, test.y, test.fExpected);
 		}
@@ -491,25 +569,30 @@ static void MultVerifyInt32Uint64()
 
 	while (!tests.Done())
 	{
-		std::int32_t ret;
-		if( SafeMultiply(test.x, test.y, ret) != test.fExpected )
+		const std::int32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int_uint64: ", test.x, test.y, test.fExpected );
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != test.fExpected )
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int_uint64 throw: ", test.x, test.y, test.fExpected );
 		}
@@ -525,25 +608,30 @@ static void MultVerifyInt32Uint32()
 
 	while (!tests.Done())
 	{
-		std::int32_t ret;
-		if (SafeMultiply(test.x, test.y, ret) != test.fExpected)
+		const std::int32_t expected = ExpectedProduct(test.x, test.y);
+
+		std::int32_t ret = 0;
+		bool fSuccess = SafeMultiply(test.x, test.y, ret);
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg("Error in case int_uint32: ", test.x, test.y, test.fExpected);
 		}
 
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int32_t> si(test.x);
 			si *= test.y;
+			ret = si;
 		}
 		catch (...)
 		{
 			fSuccess = false;
 		}
 
-		if (fSuccess != test.fExpected)
+		if( fSuccess != test.fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg("Error in case int_uint32 throw: ", test.x, test.y, test.fExpected);
 		}
@@ -686,26 +774,31 @@ static void MultVerifyUint8Uint8()
 
 	for( i = 0; i < COUNTOF(uint8_uint8); ++i )
 	{
-		std::uint8_t ret;
-		if( SafeMultiply(uint8_uint8[i].x, uint8_uint8[i].y, ret) != uint8_uint8[i].fExpected )
+		const std::uint8_t expected = ExpectedProduct(uint8_uint8[i].x, uint8_uint8[i].y);
+
+		std::uint8_t ret = 0;
+		bool fSuccess = SafeMultiply(uint8_uint8[i].x, uint8_uint8[i].y, ret);
+		if( fSuccess != uint8_uint8[i].fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case uint8_uint8: ", (unsigned int)uint8_uint8[i].x, (unsigned int)uint8_uint8[i].y, uint8_uint8[i].fExpected );
 		}
 
 		// Now test throwing version
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::uint8_t> si(uint8_uint8[i].x);
 			si *= uint8_uint8[i].y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != uint8_uint8[i].fExpected )
+		if( fSuccess != uint8_uint8[i].fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case uint8_uint8 throw: ", (unsigned int)uint8_uint8[i].x, (unsigned int)uint8_uint8[i].y, uint8_uint8[i].fExpected );
 		}
@@ -1127,26 +1220,31 @@ static void MultVerifyInt8Int8()
 
 	for( i = 0; i < COUNTOF(int8_int8); ++i )
 	{
-		std::int8_t ret;
-		if( SafeMultiply(int8_int8[i].x, int8_int8[i].y, ret) != int8_int8[i].fExpected )
+		const std::int8_t expected = ExpectedProduct(int8_int8[i].x, int8_int8[i].y);
+
+		std::int8_t ret = 0;
+		bool fSuccess = SafeMultiply(int8_int8[i].x, int8_int8[i].y, ret);
+		if( fSuccess != int8_int8[i].fExpected || ( fSuccess && ret != expected ) )
 		{
 			//assert(false);
 			err_msg( "Error in case int8_int8: ", (unsigned int)int8_int8[i].x, (unsigned int)int8_int8[i].y, int8_int8[i].fExpected );
 		}
 
 		// Now test throwing version
-		bool fSuccess = true;
+		fSuccess = true;
+		ret = 0;
 		try
 		{
 			SafeInt<std::int8_t> si(int8_int8[i].x);
 			si *= int8_int8[i].y;
+			ret = si;
 		}
 		catch(...)
 		{
 			fSuccess = false;
 		}
 
-		if( fSuccess != int8_int8[i].fExpected )
+		if( fSuccess != int8_int8[i].fExpected || ( fSuccess && ret != expected ) )
 		{
 			err_msg( "Error in case int8_int8 throw: ", (unsigned int)int8_int8[i].x, (unsigned int)int8_int8[i].y, int8_int8[i].fExpected );
 		}
@@ -1183,4 +1281,4 @@ void MultVerify()
 	MultVerifyUint16Uint16();
 }
 
-}
+}

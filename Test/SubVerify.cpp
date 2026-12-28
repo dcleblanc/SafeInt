@@ -125,6 +125,66 @@ static void SubVerifyUint32Int64_2()
     }
 }
 
+// On some platforms, std::int64_t is long, and long long is a different type.
+// Check that long long also compiles, and gets the right answer.
+struct SubLongLongValue
+{
+    long long x;
+    unsigned long long y;
+    bool fExpected;
+    long long result;
+};
+
+static const SubLongLongValue longlong_ulonglong_values[] =
+{
+    { 0,                                0,                   true,  0 },
+    { 6,                                2,                   true,  4 },
+    { 0,                                1,                   true,  -1 },
+    { -1,                               1,                   true,  -2 },
+    { 0x7fffffffffffffff,               0x7fffffffffffffff,  true,  0 },
+    { 0x7fffffffffffffff,               0xffffffffffffffff,  true,  (long long)0x8000000000000000 },
+    { 0x7ffffffffffffffe,               0xffffffffffffffff,  false, 0 },
+    { 0,                                0x8000000000000000,  true,  (long long)0x8000000000000000 },
+    { -1,                               0x8000000000000000,  false, 0 },
+    { (long long)0x8000000000000000,    0,                   true,  (long long)0x8000000000000000 },
+    { (long long)0x8000000000000000,    1,                   false, 0 },
+};
+
+static void SubVerifyLongLong()
+{
+    for (size_t i = 0; i < COUNTOF(longlong_ulonglong_values); ++i)
+    {
+        const SubLongLongValue& test = longlong_ulonglong_values[i];
+
+        long long ret = 99;
+        bool fSuccess = SafeSubtract(test.x, test.y, ret);
+
+        if (fSuccess != test.fExpected || (fSuccess && ret != test.result))
+        {
+            err_msg("Error in case longlong_ulonglong: ", test.x, test.y, test.fExpected);
+        }
+
+        // Now test throwing version
+        fSuccess = true;
+        ret = 99;
+        try
+        {
+            SafeInt<long long> si(test.x);
+            si -= test.y;
+            ret = si;
+        }
+        catch (...)
+        {
+            fSuccess = false;
+        }
+
+        if (fSuccess != test.fExpected || (fSuccess && ret != test.result))
+        {
+            err_msg("Error in case longlong_ulonglong throw: ", test.x, test.y, test.fExpected);
+        }
+    }
+}
+
 namespace sub_verify
 {
 
@@ -197,6 +257,7 @@ void SubVerify()
 
     // uint32 lhs - SafeInt<int64> rhs
     SubVerifyUint32Int64_2();
+    SubVerifyLongLong();
 }
 
 }

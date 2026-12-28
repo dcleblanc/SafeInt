@@ -2093,12 +2093,22 @@ inline bool MultiplyInt64( std::int64_t a, std::int64_t b, std::int64_t* pRet ) 
 
 SAFEINT_CONSTEXPR14 inline bool MultiplyUint64(std::uint64_t a, std::uint64_t b, std::uint64_t* pRet) SAFEINT_NOTHROW
 {
-    return !__builtin_umulll_overflow(a, b, (unsigned long long*)pRet);
+    // uint64_t can be unsigned long, which is a different type, even if it is the same size.
+    // Don't cast the pointer, gcc is allowed to assume that a write using the wrong type
+    // does not change *pRet, and it is also not allowed in a constexpr.
+    unsigned long long tmp = 0;
+    const bool overflow = __builtin_umulll_overflow(a, b, &tmp);
+    *pRet = tmp;
+    return !overflow;
 }
 
 SAFEINT_CONSTEXPR14 inline bool MultiplyInt64(std::int64_t a, std::int64_t b, std::int64_t* pRet) SAFEINT_NOTHROW
 {
-    return !__builtin_smulll_overflow(a, b, (long long*)pRet);
+    // See the comment in MultiplyUint64
+    long long tmp = 0;
+    const bool overflow = __builtin_smulll_overflow(a, b, &tmp);
+    *pRet = tmp;
+    return !overflow;
 }
 
 #else
@@ -5492,7 +5502,7 @@ public:
 template < typename T, typename U > class SubtractionHelper< T, U, SubtractionState_Int64Uint64 >
 {
 public:
-    SAFE_INT_NODISCARD SAFEINT_CONSTEXPR14 static bool Subtract( const std::int64_t& lhs, const std::uint64_t& rhs, std::int64_t& result ) SAFEINT_NOTHROW
+    SAFE_INT_NODISCARD SAFEINT_CONSTEXPR14 static bool Subtract( const std::int64_t& lhs, const std::uint64_t& rhs, T& result ) SAFEINT_NOTHROW
     {
         static_assert(safeint_internal::int_traits< T >::isInt64 && safeint_internal::int_traits< U >::isUint64, "T must be Int64, U Uint64");
         // if we subtract, and it gets larger, there's a problem
